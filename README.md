@@ -2,6 +2,7 @@
 
 Aluno: Jhoão Lucas Nascimento de Lima
 Matrícula: 01848181
+Curso: Sistemas de Informação(S.I)
 
 Atividade de revisão da AV2 de Mobile. Aplicativo Ionic + Angular que consulta Pokémon aleatórios (IDs 1 a 100) pela PokéAPI.
 
