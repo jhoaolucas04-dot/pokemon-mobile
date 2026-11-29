@@ -1,0 +1,39 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar><ion-title>Outro Pokémon Aleatório</ion-title></ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="pokedex">
+    <section class="moldura" aria-label="Pokédex">
+      <img class="arte-moldura" src="assets/moldura.png" alt="" aria-hidden="true">
+      <div class="tela" aria-live="polite" [attr.aria-busy]="carregando">
+        <ng-container *ngIf="carregando">
+          <ion-spinner name="crescent" aria-hidden="true"></ion-spinner>
+          <p>Carregando Pokémon...</p>
+        </ng-container>
+
+        <ng-container *ngIf="pokemon as p">
+          <img *ngIf="p.sprites.front_default" class="sprite"
+               [src]="p.sprites.front_default" [alt]="'Imagem de ' + p.name">
+          <p *ngIf="!p.sprites.front_default">Imagem indisponível.</p>
+          <h1>{{ p.name | titlecase }}</h1>
+          <p class="peso">Peso: <strong>{{ pesoEmKg }} kg</strong></p>
+        </ng-container>
+
+        <p *ngIf="erro" class="erro">{{ erro }}</p>
+        <p *ngIf="!pokemon && !carregando && !erro">Faça uma nova busca.</p>
+      </div>
+    </section>
+
+    <button type="button" class="buscar" (click)="buscarOutroPokemon()" [disabled]="carregando">
+      Buscar Outro Pokémon
+    </button>
+  </main>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <nav class="navegacao" aria-label="Telas do aplicativo">
+    <a routerLink="/home" routerLinkActive="ativo" ariaCurrentWhenActive="page">Pokémon</a>
+    <a routerLink="/outro-pokemon" routerLinkActive="ativo" ariaCurrentWhenActive="page">Outro Pokémon</a>
+  </nav>
+</ion-footer>

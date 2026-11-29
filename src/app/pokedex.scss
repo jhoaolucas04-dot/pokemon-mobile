@@ -1,0 +1,104 @@
+ion-toolbar {
+  --background: #a90f24;
+  --color: #fff;
+  --min-height: 52px;
+  --border-width: 0;
+}
+ion-title { text-align: center; font-size: 18px; font-weight: 700; }
+ion-content { --background: #219cc5 url('/assets/fundo.png') center / cover no-repeat; }
+
+.pokedex {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  gap: 10px;
+}
+
+/* A moldura usa a imagem original (1024 × 2020), sem deformação. */
+.moldura {
+  position: relative;
+  width: min(100%, 310px);
+  width: min(100%, 310px, max(210px, calc((100dvh - 176px) * 0.50693)));
+  aspect-ratio: 1024 / 2020;
+  flex-shrink: 0;
+}
+.arte-moldura {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.tela {
+  position: absolute;
+  inset: 23% 8% 23% 8%;
+  color: #17242b;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  overflow: hidden;
+}
+.tela p { margin: 0; font-size: 14px; line-height: 1.4; }
+.tela h1 { margin: 2px 0; font-size: clamp(19px, 5vw, 25px); line-height: 1.15; overflow-wrap: anywhere; }
+.sprite {
+  display: block;
+  width: 90%;
+  max-width: 172px;
+  height: 60%;
+  min-height: 0;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.tela .peso { font-size: 15px; }
+.tela ion-spinner { color: #a90f24; width: 30px; height: 30px; }
+.tela .erro { color: #8b1022; font-weight: 700; }
+
+/* Botão HTML nativo: evento click diretamente no Angular. */
+.buscar {
+  width: min(100%, 310px);
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 2px solid #56101b;
+  border-radius: 5px;
+  color: #fff;
+  background: #ba1028;
+  font: 700 16px Arial, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: none;
+}
+.buscar:hover:not(:disabled) { background: #a90f24; }
+.buscar:active:not(:disabled) { background: #850b1e; }
+.buscar:disabled { opacity: .65; cursor: wait; }
+.buscar:focus-visible, .navegacao a:focus-visible { outline: 3px solid #ffe15a; outline-offset: 2px; }
+
+ion-footer { background: #fff; }
+.navegacao {
+  display: flex;
+  min-height: 52px;
+  padding-bottom: var(--ion-safe-area-bottom, 0px);
+  border-top: 2px solid #17516a;
+}
+.navegacao a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 6px;
+  text-align: center;
+  text-decoration: none;
+  color: #163e4d;
+  font-size: 14px;
+  font-weight: 700;
+  border-bottom: 4px solid transparent;
+}
+.navegacao a + a { border-left: 1px solid #b8d5df; }
+.navegacao a.ativo { color: #a90f24; border-bottom-color: #a90f24; background: #f4f8fa; }
